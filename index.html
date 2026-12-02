@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秋霰电影_秋霰电影官网_原创影像与创作者社区</title>
+<meta name="description" content="秋霰电影官方网站，专注原创影像与高清短片创作的企业级视频平台，汇聚专业创作者、精品内容与真实社区口碑。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b26'/%3E%3Ccircle cx='32' cy='30' r='15' fill='none' stroke='%23c9a24a' stroke-width='3'/%3E%3Cpath d='M27 23l14 7-14 7z' fill='%23c9a24a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1d2b26;
+  --ink-soft:#3f4f48;
+  --paper:#f4f1e9;
+  --paper-2:#fffdf7;
+  --gold:#b98b32;
+  --gold-soft:#e2c98f;
+  --green:#2f5d4f;
+  --green-deep:#1b3a31;
+  --line:#ddd6c6;
+  --muted:#7a857e;
+  --radius:14px;
+  --head-h:112px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","PingFang SC","Microsoft YaHei",serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+section{scroll-margin-top:calc(var(--head-h) + 12px)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+}
+
+/* ===== 吸顶区：公告条 + 页头 ===== */
+.sticky-top{
+  position:sticky;top:0;z-index:80;
+  background:var(--paper-2);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 18px -14px rgba(29,43,38,.45);
+}
+.notice{
+  background:var(--green-deep);
+  color:#f0ead9;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:13px;
+}
+.notice .wrap{
+  display:flex;align-items:center;gap:12px;
+  padding:7px 0;flex-wrap:wrap;
+}
+.notice .tag{
+  background:var(--gold);color:#241d09;font-weight:700;
+  padding:1px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;flex:0 0 auto;
+}
+.notice p{flex:1 1 320px;min-width:0}
+.notice p b{color:var(--gold-soft);font-weight:600}
+.notice a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.head{background:var(--paper-2)}
+.head-in{
+  display:flex;align-items:center;gap:20px;
+  padding:14px 0;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;background:var(--green-deep);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.brand-mark svg{width:24px;height:24px}
+.brand-txt strong{
+  display:block;font-size:20px;letter-spacing:.06em;
+}
+.brand-txt span{
+  display:block;font-size:11px;letter-spacing:.24em;color:var(--muted);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+nav.mainnav{flex:1 1 auto;min-width:0}
+.navlist{display:flex;gap:4px;flex-wrap:wrap;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+.navlist a{
+  padding:7px 11px;border-radius:8px;color:var(--ink-soft);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.navlist a:hover,.navlist a:focus-visible{background:#efe9db;color:var(--green)}
+.searchbox{
+  display:flex;align-items:center;gap:8px;flex:0 1 260px;min-width:180px;
+  background:#f1ede2;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;
+}
+.searchbox input{
+  border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;
+  flex:1 1 auto;min-width:0;color:var(--ink);
+}
+.searchbox button{
+  border:0;background:var(--green);color:#fff;border-radius:999px;
+  font-size:13px;padding:5px 13px;flex:0 0 auto;
+}
+.search-hint{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12.5px;color:var(--green);padding:0 0 10px;
+  display:none;
+}
+.search-hint.on{display:block}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#f1ede2;border-radius:10px;
+  padding:8px 12px;font-size:14px;color:var(--ink-soft);
+}
+@media(max-width:900px){
+  .nav-toggle{display:inline-block;margin-left:auto}
+  nav.mainnav{order:5;flex-basis:100%;display:none}
+  nav.mainnav.open{display:block}
+  .navlist{flex-direction:column;gap:2px;padding-bottom:8px}
+  .navlist a{padding:11px 12px;border-radius:10px;background:#f5f1e6}
+  .searchbox{flex:1 1 100%;order:4}
+}
+
+/* ===== 首屏 6:4 ===== */
+.hero{padding:46px 0 54px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(720px 340px at 88% 8%,rgba(185,139,50,.16),transparent 70%),
+    radial-gradient(520px 300px at 4% 96%,rgba(47,93,79,.13),transparent 70%);
+}
+.hero-grid{
+  position:relative;display:grid;grid-template-columns:6fr 4fr;
+  gap:42px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(30px,4.4vw,54px);letter-spacing:.02em;margin:14px 0 0;
+}
+.hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;
+  background:linear-gradient(90deg,var(--gold-soft),rgba(226,201,143,.15));z-index:-1;border-radius:3px;
+}
+.hero-lead{
+  margin-top:18px;font-size:16.5px;color:var(--ink-soft);max-width:56ch;
+}
+.hero-intro{
+  margin-top:16px;font-size:15px;color:var(--ink-soft);max-width:60ch;
+  border-left:3px solid var(--gold-soft);padding-left:15px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;margin:26px 0 0;
+}
+.stat{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+  padding:14px 14px 12px;
+}
+.stat b{
+  display:block;font-size:26px;color:var(--green);letter-spacing:.01em;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.stat span{font-size:12.5px;color:var(--muted);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:999px;padding:12px 24px;font-size:14.5px;font-weight:600;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green);color:#fdfbf4;box-shadow:0 12px 24px -16px rgba(27,58,49,.9)}
+.btn-primary:hover{background:var(--green-deep)}
+.btn-ghost{background:transparent;border-color:#c9c1ae;color:var(--ink)}
+.btn-ghost:hover{background:#efe9db}
+.hero-visual{position:relative}
+.hero-frame{
+  border-radius:18px;overflow:hidden;border:1px solid #cfc6b3;
+  box-shadow:0 30px 60px -40px rgba(29,43,38,.75);
+  aspect-ratio:4/5;background:#e9e3d4;
+}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-16px;bottom:26px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;box-shadow:0 18px 36px -26px rgba(29,43,38,.6);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;line-height:1.5;
+}
+.hero-badge b{display:block;color:var(--green);font-size:15px}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-frame{aspect-ratio:16/10}
+  .hero-badge{left:12px;bottom:12px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ===== 通用 section ===== */
+.sec{padding:58px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(23px,2.7vw,32px);letter-spacing:.01em}
+.sec-head p{font-size:14px;color:var(--muted);max-width:52ch;margin-top:8px}
+.sec-num{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700;
+}
+.alt-bg{background:#efeade;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt-bg-2{background:var(--green-deep);color:#eee7d5;border-top:1px solid #2c5044}
+.alt-bg-2 .sec-head p,.alt-bg-2 .eyebrow{color:#cbbd95}
+.alt-bg-2 .sec-head h2{color:#f6f1e2}
+
+/* 焦点 + 视频列表（一幅重点大图 + 文字列表） */
+.focus-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;min-width:0}
+.focus-main{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.focus-cover{aspect-ratio:16/9;overflow:hidden;background:#e5ded0;position:relative}
+.focus-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.focus-main:hover .focus-cover img{transform:scale(1.04)}
+.focus-play{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+}
+.focus-play span{
+  width:56px;height:56px;border-radius:50%;background:rgba(29,43,38,.72);
+  border:1px solid rgba(246,241,226,.55);display:grid;place-items:center;color:#f6f1e2;font-size:17px;
+}
+.focus-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+  padding:2px 9px;border-radius:999px;background:#ece6d7;color:#54604f;border:1px solid #ded6c3;
+}
+.chip.gold{background:#f6ebd2;border-color:#e3cd9e;color:#8a6520}
+.focus-body h3{font-size:21px}
+.focus-body p{font-size:14.5px;color:var(--ink-soft)}
+.meta-line{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--muted);
+  margin-top:auto;padding-top:6px;
+}
+.avatar{
+  width:28px;height:28px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.act-row{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);margin-top:6px}
+.act{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:#faf7ee;border-radius:999px;
+  padding:6px 13px;font-size:12.5px;color:var(--ink-soft);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.act:hover{background:#efeada;border-color:#cdc4b0}
+.act.liked{background:#f7e7cf;border-color:#dcbd85;color:#7d5a17}
+.act.saved{color:#a2402f;border-color:#e0b6aa;background:#fbeee9}
+
+.videolist{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vitem{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px;display:flex;flex-direction:column;gap:7px;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.vitem:hover{transform:translateX(4px);box-shadow:-8px 10px 26px -22px rgba(29,43,38,.85);border-color:#cec5b0}
+.vitem-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vitem h3{font-size:16px;min-width:0}
+.vitem .no{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--gold);font-weight:700;
+  flex:0 0 auto;
+}
+.vitem p{font-size:13.5px;color:var(--ink-soft)}
+.vitem .meta-line{padding-top:0;margin-top:2px;gap:9px;font-size:12px}
+.vitem .act-row{border-top:0;padding-top:0;margin-top:0}
+@media(max-width:900px){
+  .focus-grid{grid-template-columns:1fr}
+}
+
+/* 关键词解析 */
+.parse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.parse-card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;
+}
+.parse-card h3{font-size:18px;margin-bottom:9px;display:flex;gap:9px;align-items:baseline}
+.parse-card h3::before{
+  content:"";width:8px;height:8px;border-radius:2px;background:var(--gold);flex:0 0 auto;transform:translateY(-2px);
+}
+.parse-card p{font-size:14.5px;color:var(--ink-soft)}
+@media(max-width:820px){.parse{grid-template-columns:1fr}}
+
+/* 专题 */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.topic{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.topic:hover{transform:translateY(-4px);box-shadow:0 26px 44px -38px rgba(29,43,38,.9)}
+.topic-status{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+  align-self:flex-start;padding:2px 10px;border-radius:999px;
+  background:#e8f0e9;color:#2c5c46;border:1px solid #cddfd2;
+}
+.topic-status.warm{background:#f8efd9;color:#8a6520;border-color:#e7d3a5}
+.topic h3{font-size:18px}
+.topic>p{font-size:13.8px;color:var(--ink-soft)}
+.topic ul{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.topic li{
+  font-size:13.2px;color:var(--ink-soft);padding-left:16px;position:relative;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.topic li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+@media(max-width:900px){.topic-grid{grid-template-columns:1fr}}
+
+/* 作者（双列简介） */
+.author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.author{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;gap:16px;min-width:0;
+}
+.author .avatar{width:56px;height:56px;font-size:19px;border-radius:16px}
+.author-meta{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:6px}
+.author-meta h3{font-size:17.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.author-meta h3 small{
+  font-size:11.5px;font-weight:400;color:var(--muted);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.author-meta .nums{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--gold);font-weight:600;
+}
+.author-meta p{font-size:13.6px;color:var(--ink-soft)}
+.author-meta .act{align-self:flex-start;margin-top:2px}
+@media(max-width:760px){.author-grid{grid-template-columns:1fr}}
+
+/* 评价（双列短评 + 评分摘要） */
+.score-bar{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 22px;margin-bottom:24px;
+}
+.score-bar .big{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:38px;font-weight:700;color:var(--gold);line-height:1;
+}
+.score-bar .stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.score-bar .score-note{font-size:13px;color:var(--muted);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.score-bars{display:flex;flex-direction:column;gap:5px;flex:1 1 240px;min-width:180px}
+.score-bars div{display:flex;align-items:center;gap:9px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;color:var(--muted)}
+.score-bars i{display:block;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));flex:0 0 auto}
+.score-bars b{display:block;height:6px;border-radius:99px;background:#e6dfce;flex:1 1 auto}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.review{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:9px;min-width:0;
+}
+.review-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-top strong{font-size:14px;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.review-top .stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-left:auto}
+.review p{font-size:13.8px;color:var(--ink-soft)}
+.review small{font-size:11.5px;color:var(--muted);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+@media(max-width:760px){.review-grid{grid-template-columns:1fr}}
+
+/* 榜单 / 数据 */
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rank{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+}
+.rank h3{font-size:16.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rank h3 span{font-size:11px;color:var(--muted);font-weight:400;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.rank ol{display:flex;flex-direction:column;gap:10px;counter-reset:r}
+.rank li{
+  display:flex;gap:10px;align-items:baseline;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:13.5px;counter-increment:r;min-width:0;
+}
+.rank li::before{
+  content:counter(r);flex:0 0 20px;height:20px;border-radius:6px;background:#efe9db;color:#6a746d;
+  display:grid;place-items:center;font-size:11px;font-weight:700;transform:translateY(2px);
+}
+.rank li:nth-child(1)::before{background:var(--gold);color:#241d09}
+.rank li b{font-weight:600;min-width:0}
+.rank li i{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:auto;flex:0 0 auto}
+@media(max-width:880px){.rank-grid{grid-template-columns:1fr}}
+
+/* 动态 / FAQ / 合作 */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;min-width:0}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{
+  display:grid;grid-template-columns:88px 1fr;gap:16px;padding:14px 0;
+  border-bottom:1px dashed #cfd8cf;min-width:0;
+}
+.tl-item:last-child{border-bottom:0}
+.tl-item time{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--gold);font-weight:600;
+  padding-top:3px;
+}
+.tl-item h3{font-size:15.5px;margin-bottom:4px}
+.tl-item p{font-size:13.5px;color:#cfd9d0}
+details{
+  border:1px solid #35604f;border-radius:12px;padding:0;margin-bottom:10px;background:rgba(255,255,255,.04);
+}
+details[open]{background:rgba(255,255,255,.07)}
+summary{
+  cursor:pointer;padding:13px 18px;font-size:14.5px;font-weight:600;list-style:none;
+  display:flex;align-items:center;gap:10px;color:#f2ebd9;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"+";flex:0 0 20px;height:20px;border-radius:6px;background:rgba(226,201,143,.22);
+  color:var(--gold-soft);display:grid;place-items:center;font-size:13px;font-weight:700;
+}
+details[open] summary::before{content:"−"}
+details p{padding:0 18px 14px 48px;font-size:13.6px;color:#c2d0c6;margin:0}
+.partner-row{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;
+}
+.partner{
+  border:1px solid #35604f;border-radius:12px;padding:16px 14px;text-align:center;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#e4ddc9;
+  background:rgba(255,255,255,.04);transition:background .2s,transform .2s;
+}
+.partner:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.partner small{display:block;font-size:11px;color:#9fb3a5;margin-top:3px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}.partner-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 联系投稿 */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ccard{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.ccard h3{font-size:17px}
+.ccard p{font-size:13.8px;color:var(--ink-soft)}
+.ccard .act{align-self:flex-start;margin-top:auto}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+/* 页脚 */
+footer{
+  background:#16241f;color:#c8d2c9;padding:52px 0 26px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;min-width:0}
+.foot-brand strong{font-size:19px;color:#f2ecda;letter-spacing:.06em;font-family:"Noto Serif SC",serif}
+.foot-brand p{font-size:13px;color:#93a498;margin-top:10px;max-width:34ch;line-height:1.75}
+.foot-col h4{font-size:13.5px;color:#e7dfc9;margin-bottom:11px;letter-spacing:.06em}
+.foot-col a,.foot-col span{display:block;font-size:13px;color:#9fb0a3;padding:3px 0;transition:color .18s}
+.foot-col a:hover{color:var(--gold-soft)}
+.foot-bottom{
+  margin-top:36px;padding-top:18px;border-top:1px solid #2a3d35;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12px;color:#7f9287;
+}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* Toast / 弹窗 / 回顶部 */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#1b3a31;color:#f4efdf;border:1px solid #3a6455;border-radius:999px;
+  padding:11px 22px;font-size:13.5px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;max-width:88vw;text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,32,27,.62);display:none;place-items:center;
+  z-index:190;padding:20px;
+}
+.modal-mask.on{display:grid}
+.modal{
+  background:var(--paper-2);border-radius:16px;max-width:480px;width:100%;
+  padding:26px 26px 22px;border:1px solid var(--line);box-shadow:0 40px 80px -50px #000;
+  max-height:88vh;overflow:auto;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.modal h3{font-size:19px;margin-bottom:8px;font-family:"Noto Serif SC",serif}
+.modal p{font-size:13.8px;color:var(--ink-soft)}
+.modal .act-row{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.modal textarea{
+  width:100%;min-height:96px;margin-top:12px;border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;font-family:inherit;font-size:13.5px;background:#faf7ee;color:var(--ink);resize:vertical;
+}
+.modal .close{float:right;border:0;background:transparent;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+#toTop{
+  position:fixed;right:22px;bottom:26px;z-index:150;
+  width:44px;height:44px;border-radius:50%;border:1px solid #cdc4b0;background:var(--paper-2);
+  color:var(--green);font-size:17px;display:grid;place-items:center;
+  box-shadow:0 16px 30px -20px rgba(29,43,38,.9);opacity:0;pointer-events:none;transition:opacity .25s;
+}
+#toTop.on{opacity:1;pointer-events:auto}
+@media(max-width:600px){
+  .sec{padding:42px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-badge{display:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- S1 公告条 + 页头（一同吸顶） -->
+<div class="sticky-top">
+  <div class="notice">
+    <div class="wrap">
+      <span class="tag">官方公告</span>
+      <p><b>秋霰电影官网</b> 2026 冬季片单已上线：《雾岭来信》等 6 部原创短片开启高清首映；创作者冬季征集同步开启，投稿截止 12 月 20 日。</p>
+      <a href="#topics">查看片单 ›</a>
+    </div>
+  </div>
+  <header class="head" id="top">
+    <div class="wrap head-in">
+      <a class="brand" href="#top" aria-label="秋霰电影首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e2c98f" stroke-width="1.6"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#e2c98f"/></svg>
+        </span>
+        <span class="brand-txt">
+          <strong>秋霰电影</strong>
+          <span>QIUXIAN FILM</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">菜单</button>
+      <nav class="mainnav" id="mainnav" aria-label="主导航">
+        <div class="navlist">
+          <a href="#focus">焦点推荐</a>
+          <a href="#parse">品牌解析</a>
+          <a href="#topics">专题企划</a>
+          <a href="#authors">创作者</a>
+          <a href="#board">榜单评价</a>
+          <a href="#news">企业动态</a>
+          <a href="#submit">投稿合作</a>
+        </div>
+      </nav>
+      <form class="searchbox" id="searchForm" role="search" aria-label="全站搜索">
+        <input id="searchInput" type="search" placeholder="搜索影片 / 创作者 / 专题" aria-label="搜索关键词">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+    <div class="wrap"><p class="search-hint" id="searchHint" role="status" aria-live="polite"></p></div>
+  </header>
+</div>
+
+<main>
+
+  <!-- S2 首屏 6:4 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Qiuxian Film · 官方网站</p>
+        <h1 id="heroTitle">秋霰电影，<em>把真实拍成电影</em></h1>
+        <p class="hero-lead">一家以原创短片为根基的视频品牌企业，用高清影像记录城市之外的微光，也为创作者搭建可持续生长的内容生态。</p>
+        <p class="hero-intro">作为深耕独立影像领域的视频品牌，秋霰电影官方网站汇集官方发布片单、创作者档案与社区讨论。我们坚持正版高清、专业制作与用户至上，让每一部作品都有被认真观看的机会。</p>
+        <div class="stats">
+          <div class="stat"><b data-count="1860">1,860</b><span>部原创短片</span></div>
+          <div class="stat"><b data-count="428">428</b><span>位签约创作者</span></div>
+          <div class="stat"><b data-count="96">96%</b><span>社区好评率</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#focus">观看本期首映</a>
+          <a class="btn btn-ghost" href="#submit">创作者投稿</a>
+          <button class="btn btn-ghost" type="button" data-modal="shareModal">分享官网</button>
+          <a class="btn btn-ghost" href="#topics">冬季专题</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23243f38'/%3E%3Cstop offset='.55' stop-color='%23486251'/%3E%3Cstop offset='1' stop-color='%23c8b183'/%3E%3C/linearGradient%3E%3ClinearGradient id='mist' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e8dfc6' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23e8dfc6' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1000' fill='url(%23sky)'/%3E%3Ccircle cx='590' cy='250' r='86' fill='%23f2e6c4' opacity='.9'/%3E%3Cpath d='M0 700 L170 520 L300 640 L430 470 L580 660 L800 540 L800 1000 L0 1000Z' fill='%231b3129'/%3E%3Cpath d='M0 780 L210 660 L360 740 L520 620 L700 730 L800 690 L800 1000 L0 1000Z' fill='%23132a23'/%3E%3Crect x='0' y='430' width='800' height='120' fill='url(%23mist)' opacity='.5'/%3E%3Crect x='0' y='560' width='800' height='70' fill='url(%23mist)' opacity='.32'/%3E%3Cg stroke='%23e2c98f' stroke-width='2' fill='none' opacity='.75'%3E%3Cpath d='M120 330 q30 -26 60 0'/%3E%3Cpath d='M170 300 q26 -22 52 0'/%3E%3C/g%3E%3Cg fill='%23f6f0dd' opacity='.8'%3E%3Ccircle cx='150' cy='560' r='3'/%3E%3Ccircle cx='240' cy='500' r='2.4'/%3E%3Ccircle cx='330' cy='590' r='2.8'/%3E%3Ccircle cx='470' cy='520' r='2.2'/%3E%3Ccircle cx='610' cy='600' r='3'/%3E%3Ccircle cx='690' cy='500' r='2'/%3E%3C/g%3E%3C/svg%3E" alt="秋霰电影首屏主视觉：暮色山脊与薄雾中的月光轮廓" width="800" height="1000">
+        </div>
+        <div class="hero-badge">
+          <b>本期官方首映</b>
+          《雾岭来信》· 4K 高清 · 24 分钟
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 焦点 + 视频列表 -->
+  <section class="sec" id="focus" aria-labelledby="focusTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Featured</p>
+          <h2 id="focusTitle">秋霰电影焦点推荐：本周值得完整看完的原创短片</h2>
+          <p>由品牌编辑部与社区共同挑选，重点作品配一幅高清封面，其余以文字索引快速浏览。</p>
+        </div>
+        <span class="sec-num">01 / 焦点</span>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus-main">
+          <div class="focus-cover">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23213229'/%3E%3Cstop offset='1' stop-color='%2357796a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='960' height='540' fill='url(%23a)'/%3E%3Cpath d='M0 420 L160 300 L300 390 L460 250 L640 400 L800 300 L960 380 L960 540 L0 540Z' fill='%23162b23'/%3E%3Crect x='390' y='120' width='180' height='140' rx='8' fill='none' stroke='%23e2c98f' stroke-width='3'/%3E%3Cpath d='M470 155 l60 35 -60 35z' fill='%23e2c98f'/%3E%3Cg stroke='%23dfe8dd' stroke-width='1.4' opacity='.45'%3E%3Cpath d='M80 90 h160'/%3E%3Cpath d='M80 110 h100'/%3E%3Cpath d='M720 430 h160'/%3E%3Cpath d='M760 450 h120'/%3E%3C/g%3E%3Ccircle cx='820' cy='120' r='42' fill='%23f0e4c4' opacity='.85'/%3E%3C/svg%3E" alt="《雾岭来信》焦点封面：山谷夜幕中的放映机光束" width="960" height="540">
+            <div class="focus-play" aria-hidden="true"><span>▶</span></div>
+          </div>
+          <div class="focus-body">
+            <div class="chips">
+              <span class="chip gold">官方首映</span>
+              <span class="chip">城市探索</span>
+              <span class="chip">情感故事</span>
+            </div>
+            <h3>《雾岭来信》：一封走了十四年的家书</h3>
+            <p>秋霰电影冬季主推原创短片。摄制组在海拔 1200 米的雾岭村驻留 21 天，跟拍一位为外出务工家人写信的老人。全片使用自然光与同期声，4K 高清调色保留雾气的颗粒感，是品牌“真实、温暖、力量”主张的集中呈现。</p>
+            <div class="meta-line">
+              <span class="avatar" style="background:#2f5d4f">沈</span>
+              <span>导演 沈砚舟</span><span>·</span><span>播放 12.8 万</span><span>·</span><span>点赞 4,206</span><span>·</span><span>收藏 3,118</span>
+            </div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>4206</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/wuling">复制链接</button>
+              <button class="act" type="button" data-modal="shareModal">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="videolist">
+          <article class="vitem">
+            <div class="vitem-top"><span class="no">02</span><h3>《早班渡轮》</h3></div>
+            <p>凌晨 5 点的江面与 37 位通勤者。以固定机位记录一座小城一天的开始，剪辑克制，被社区称为“最安静的城市探索”。</p>
+            <div class="chips"><span class="chip">城市探索</span><span class="chip">日常记录</span></div>
+            <div class="meta-line"><span>林知夏</span><span>播放 8.4 万</span><span>点赞 2,910</span><span>收藏 1,742</span></div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>2910</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/ferry">复制链接</button>
+            </div>
+          </article>
+
+          <article class="vitem">
+            <div class="vitem-top"><span class="no">03</span><h3>《炉边的三十分钟》</h3></div>
+            <p>跟拍一家开了十九年的面馆，从备菜到打烊。没有旁白，只有刀声、汤沸和孩子写作业的翻页声。</p>
+            <div class="chips"><span class="chip">美食烹饪</span><span class="chip">在地文化</span></div>
+            <div class="meta-line"><span>周小满</span><span>播放 6.7 万</span><span>点赞 2,344</span><span>收藏 1,506</span></div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>2344</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/noodle">复制链接</button>
+            </div>
+          </article>
+
+          <article class="vitem">
+            <div class="vitem-top"><span class="no">04</span><h3>《胶片还剩十二格》</h3></div>
+            <p>一位独立摄影师用最后十二格胶片记录自己的旧工作室。片尾把未冲洗的底片交给观众投票决定是否显影。</p>
+            <div class="chips"><span class="chip">创作幕后</span><span class="chip">艺术美学</span></div>
+            <div class="meta-line"><span>陈叙白</span><span>播放 5.9 万</span><span>点赞 1,988</span><span>收藏 1,203</span></div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>1988</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/film12">复制链接</button>
+            </div>
+          </article>
+
+          <article class="vitem">
+            <div class="vitem-top"><span class="no">05</span><h3>《雨停之前》</h3></div>
+            <p>南方雨季的 48 小时，三个陌生人共用一把伞。秋霰电影青年扶持计划入选作品，全片只用一支 35mm 定焦。</p>
+            <div class="chips"><span class="chip">治愈影像</span><span class="chip">情感故事</span></div>
+            <div class="meta-line"><span>许长灯</span><span>播放 4.3 万</span><span>点赞 1,562</span><span>收藏 918</span></div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>1562</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/rain">复制链接</button>
+            </div>
+          </article>
+
+          <article class="vitem">
+            <div class="vitem-top"><span class="no">06</span><h3>《山径教学：如何拍好一段晨雾》</h3></div>
+            <p>三机位对照演示曝光、白平衡与收音处理，附可直接下载的拍摄参数清单，是社区收藏率最高的实用技巧内容。</p>
+            <div class="chips"><span class="chip">教程干货</span><span class="chip">户外活动</span></div>
+            <div class="meta-line"><span>顾南野</span><span>播放 3.8 万</span><span>点赞 1,407</span><span>收藏 2,240</span></div>
+            <div class="act-row">
+              <button class="act" data-like>♡ 点赞 <b>1407</b></button>
+              <button class="act" data-save>♡ 收藏</button>
+              <button class="act" data-copy data-url="https://qiuxianfilm.example/film/mist-guide">复制链接</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词解析（品牌解析） -->
+  <section class="sec alt-bg" id="parse" aria-labelledby="parseTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Brand Insight</p>
+          <h2 id="parseTitle">秋霰电影官网关键词解析：一个视频品牌如何定义自己的名字</h2>
+          <p>从品牌命名、内容标准到社区运营，拆解“秋霰电影”这四个字背后的产品逻辑与企业底色。</p>
+        </div>
+        <span class="sec-num">02 / 解析</span>
+      </div>
+
+      <div class="parse">
+        <div class="parse-card">
+          <h3>“秋霰”两个字，为什么值得反复解释</h3>
+          <p>秋霰是秋冬交替时落下的细小冰粒，落地即碎，声音很轻，需要在安静的环境里才听得见。秋霰电影官网把这个气象词变成品牌主张，是因为我们相信多数值得记录的生活瞬间都不响亮：母亲把信折了三折、面馆老板熄火前擦一次灶台、摄影师把最后十二格胶片留着不拍。这些时刻不适合用大场面处理，适合用近距离、自然光、同期声去还原。品牌名因此也是一条内容标准——凡是要靠煽情配乐才能成立的故事，我们就不放进首映位。</p>
+        </div>
+        <div class="parse-card">
+          <h3>“电影”不是体量承诺，而是制作承诺</h3>
+          <p>很多人以为叫电影就意味着长片与大投资，秋霰电影的实际形态是 8 到 30 分钟的原创短片。我们把“电影”理解为流程承诺：立项有剧本会，拍摄有场记表，后期有双人校对，成片有字幕规范与色彩管理。官方网站上每部作品都标注分辨率、时长、拍摄器材与调色版本，观众可以看到制作信息，也能在评论区直接向创作者提问。企业坚持正版高清与专业制作，不是为了摆姿态，而是让创作者慢慢养成可复用的工业习惯。</p>
+        </div>
+        <div class="parse-card">
+          <h3>官网承担的三件事：发布、档案与入口</h3>
+          <p>秋霰电影官方网站不是简单的播放器集合，它同时承担三个职能。第一是官方发布，所有首映、片单调整、征集结果都先在这里公告，公告条按时间倒序保留，创作者不必在多个平台之间猜哪条消息为准。第二是档案，每位创作者有固定主页，作品数、擅长领域、合作记录长期沉淀，不会因为热度下降而消失。第三是入口，投稿、报名、合作洽谈都在同一套流程里完成，社区成员能清楚知道自己提交的东西去了哪里，这是内容生态能持续运营的基础。</p>
+        </div>
+        <div class="parse-card">
+          <h3>为什么一个品牌要经营社区口碑</h3>
+          <p>秋霰电影的成长路径与用户口碑高度绑定。早期我们没有预算做投放，第一批观众来自短片《雾岭来信》的一次社区转发；第一批创作者来自评论区的“我也想拍”。因此官网把评价区放在与榜单同等重要的位置，长评、短评、批评都要展示，评分摘要不做筛选式美化。品牌认为，社区不是流量池，而是共同审片的空间。用户至上在这里的具体含义是：观众可以投票决定一部片子的结尾，也可以点开任何一条评价看到具体讨论，而不是只看到一个被处理过的平均分。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 专题 / 企划 -->
+  <section class="sec" id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Programs</p>
+          <h2 id="topicsTitle">冬季专题企划：三条与季节有关的原创内容线</h2>
+          <p>每个专题由品牌编辑部牵头策划，创作者自由报名，成片统一进入官网首映排期。</p>
+        </div>
+        <span class="sec-num">03 / 企划</span>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic">
+          <span class="topic-status">更新中 · 12 月 20 日截止</span>
+          <h3>专题一：《雾里的城》城市探索单元</h3>
+          <p>用一部短片回答“你所在的城市清晨是什么声音”。已收到 62 份报名，入选 9 部进入官网首映序列。</p>
+          <ul>
+            <li>《早班渡轮》· 林知夏 · 已上线</li>
+            <li>《站台六点零七分》· 顾南野 · 剪辑中</li>
+            <li>《扫街人的第一杯茶》· 周小满 · 拍摄中</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <span class="topic-status warm">评审阶段 · 已收 118 份</span>
+          <h3>专题二：《一封信的长度》情感故事单元</h3>
+          <p>不限形式，可以是纪录、动画、定格，只要真实。品牌提供 4K 调色与声音后期支持，创作者保留完整署名。</p>
+          <ul>
+            <li>《雾岭来信》· 沈砚舟 · 官方首映</li>
+            <li>《给十年后的自己》· 许长灯 · 评审中</li>
+            <li>《邮筒旁的第七天》· 陈叙白 · 评审中</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <span class="topic-status">长期开放 · 每月更新</span>
+          <h3>专题三：《幕后三十分钟》创作幕后单元</h3>
+          <p>记录一次失败也可以。这个专题只放创作者自己的复盘，讲清预算、器材、时间与遗憾，供后来者参考。</p>
+          <ul>
+            <li>《一支定焦拍完整片》· 许长灯 · 已上线</li>
+            <li>《我们在山顶等了三天的雾》· 顾南野 · 已上线</li>
+            <li>《剪辑台上的十二版结尾》· 林知夏 · 制作中</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 作者矩阵（双列简介） -->
+  <section class="sec alt-bg" id="authors" aria-labelledby="authorsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Creators</p>
+          <h2 id="authorsTitle">创作者矩阵：秋霰电影社区的六种拍摄方式</h2>
+          <p>签约与特邀创作者均可在官网建立长期档案，作品、擅长与粉丝数据公开可见。</p>
+        </div>
+        <span class="sec-num">04 / 作者</span>
+      </div>
+
+      <div class="author-grid">
+        <article class="author">
+          <span class="avatar" style="background:#2f5d4f">沈</span>
+          <div class="author-meta">
+            <h3>沈砚舟 <small>品牌签约导演</small></h3>
+            <span class="nums">作品 46 · 粉丝 8.2 万</span>
+            <p>擅长山野纪录与长镜头调度，习惯用一个固定机位等天气变化。拍摄《雾岭来信》时在村里住了二十一天，坚持不用补光，认为雾本身就是灯。近年专注在地文化题材，希望把县城与乡村的真实节奏拍给更多人看。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="沈砚舟" data-info="品牌签约导演 · 作品 46 部 · 粉丝 8.2 万 · 擅长山野纪录与在地文化，代表作《雾岭来信》《雪线以南》。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <span class="avatar" style="background:#7a5a2a">林</span>
+          <div class="author-meta">
+            <h3>林知夏 <small>城市影像创作者</small></h3>
+            <span class="nums">作品 31 · 粉丝 6.5 万</span>
+            <p>白天是通勤者，凌晨是拍摄者。专注城市移动题材，喜欢用道路、车窗和站台串起普通人的一天。剪辑节奏克制，常把音乐压到很低，让环境声成为主角。她正在完成《站台六点零七分》，希望拍出小城早班的秩序感。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="林知夏" data-info="城市影像创作者 · 作品 31 部 · 粉丝 6.5 万 · 擅长城市探索与日常记录，代表作《早班渡轮》。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <span class="avatar" style="background:#9a4b32">周</span>
+          <div class="author-meta">
+            <h3>周小满 <small>美食与生活记录者</small></h3>
+            <span class="nums">作品 58 · 粉丝 7.4 万</span>
+            <p>拍了七年厨房，最擅长在狭小空间里找到稳定的构图。坚持不摆拍、不加菜，认为食物最好看的时候就是它刚出锅的时候。作品多为十分钟以内的短纪录，被社区称为“有锅气的影像”，也常分享摊位取材与收音的实用技巧。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="周小满" data-info="美食与生活记录者 · 作品 58 部 · 粉丝 7.4 万 · 擅长美食烹饪与在地文化，代表作《炉边的三十分钟》。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <span class="avatar" style="background:#3f5570">陈</span>
+          <div class="author-meta">
+            <h3>陈叙白 <small>特邀艺术顾问</small></h3>
+            <span class="nums">作品 24 · 粉丝 5.1 万</span>
+            <p>胶片摄影师出身，近年转向影像叙事。偏爱低饱和与手工印放，作品里常出现旧物、空房间和未完成的动作。负责秋霰电影的影像美学审校，也主持每月一次的社区拉片会，讲构图，也讲取舍。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="陈叙白" data-info="特邀艺术顾问 · 作品 24 部 · 粉丝 5.1 万 · 擅长艺术美学与创作幕后，代表作《胶片还剩十二格》。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <span class="avatar" style="background:#4c6b3d">顾</span>
+          <div class="author-meta">
+            <h3>顾南野 <small>户外技术型创作者</small></h3>
+            <span class="nums">作品 39 · 粉丝 5.8 万</span>
+            <p>户外向导转行做影像，擅长把技术讲清楚。教程里会给出具体参数、失败样例与替代方案，不用“感觉一下”糊过去。他主张先学会保护设备与自己，再谈画面，因此被新手视为最可靠的实用技巧来源之一。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="顾南野" data-info="户外技术型创作者 · 作品 39 部 · 粉丝 5.8 万 · 擅长教程干货与户外活动，代表作《山径教学：如何拍好一段晨雾》。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <span class="avatar" style="background:#6c4a72">许</span>
+          <div class="author-meta">
+            <h3>许长灯 <small>青年扶持计划入选者</small></h3>
+            <span class="nums">作品 17 · 粉丝 3.2 万</span>
+            <p>大学期间靠一支定焦镜头完成第一部短片，擅长在有限条件下处理人与人之间的距离。作品常被形容为“不着急”，留白多，台词少。目前参与《一封信的长度》单元，也在整理一份面向新人的低成本拍摄清单。</p>
+            <button class="act" type="button" data-modal="authorModal" data-name="许长灯" data-info="青年扶持计划入选者 · 作品 17 部 · 粉丝 3.2 万 · 擅长治愈影像与情感故事，代表作《雨停之前》。">查看作者档案</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 榜单 + 评价（评分摘要 + 双列短评） -->
+  <section class="sec alt-bg-2" id="board" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Ranking &amp; Reviews</p>
+          <h2 id="boardTitle">口碑与榜单：秋霰电影社区十二月的数据切片</h2>
+          <p>热度榜按播放与互动综合计算，新人榜只看首次上线作品，口碑榜由长评质量加权，不接受付费入榜。</p>
+        </div>
+        <span class="sec-num">05 / 榜单</span>
+      </div>
+
+      <div class="rank-grid">
+        <div class="rank" style="background:#20443a;border-color:#35604f;color:#eee7d5">
+          <h3>热度榜 <span>近 30 天</span></h3>
+          <ol>
+            <li><b>《雾岭来信》</b><i>12.8 万</i></li>
+            <li><b>《早班渡轮》</b><i>8.4 万</i></li>
+            <li><b>《炉边的三十分钟》</b><i>6.7 万</i></li>
+            <li><b>《胶片还剩十二格》</b><i>5.9 万</i></li>
+            <li><b>《雨停之前》</b><i>4.3 万</i></li>
+          </ol>
+        </div>
+        <div class="rank" style="background:#20443a;border-color:#35604f;color:#eee7d5">
+          <h3>新人榜 <span>首次上线</span></h3>
+          <ol>
+            <li><b>《邮筒旁的第七天》</b><i>许长灯</i></li>
+            <li><b>《借来的下午》</b><i>莫一禾</i></li>
+            <li><b>《屋顶上的风》</b><i>叶行舟</i></li>
+            <li><b>《零度以下的信》</b><i>沈砚舟</i></li>
+            <li><b>《第三盏路灯》</b><i>周小满</i></li>
+          </ol>
+        </div>
+        <div class="rank" style="background:#20443a;border-color:#35604f;color:#eee7d5">
+          <h3>口碑榜 <span>长评加权</span></h3>
+          <ol>
+            <li><b>《雾岭来信》</b><i>9.4</i></li>
+            <li><b>《雨停之前》</b><i>9.1</i></li>
+            <li><b>《炉边的三十分钟》</b><i>8.9</i></li>
+            <li><b>《早班渡轮》</b><i>8.7</i></li>
+            <li><b>《胶片还剩十二格》</b><i>8.5</i></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="score-bar" style="margin-top:26px;background:#eef0e6;border-color:#cbd4c6">
+        <div>
+          <div class="big">8.9 <span style="font-size:15px;color:#7a857e">/ 10</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="score-note">基于 2,416 条社区评价</div>
+        </div>
+        <div class="score-bars">
+          <div><span style="flex:0 0 52px">画面质感</span><b><i style="width:92%"></i></b><span>9.2</span></div>
+          <div><span style="flex:0 0 52px">叙事完整</span><b><i style="width:88%"></i></b><span>8.8</span></div>
+          <div><span style="flex:0 0 52px">声音处理</span><b><i style="width:90%"></i></b><span>9.0</span></div>
+          <div><span style="flex:0 0 52px">观看体验</span><b><i style="width:86%"></i></b><span>8.6</span></div>
+        </div>
+      </div>
+
+      <div class="review-grid">
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#2f5d4f">梁</span><strong>梁间月</strong><span class="stars">★★★★★</span></div>
+          <p>《雾岭来信》里那一段没有台词的写信镜头，让我想起外婆。秋霰电影最难得的是不催你哭，它只是把时间放在那儿，二十三分钟一下就过去了。声音做得很克制，值得戴耳机看。</p>
+          <small>评价于 2026-11-28 · 收藏 214</small>
+        </article>
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#7a5a2a">柏</span><strong>柏油路二号</strong><span class="stars">★★★★☆</span></div>
+          <p>《早班渡轮》前半段很好，后半段剪辑稍微急了点，通勤者下船的部分可以再多留两分钟。不过这种能让人认真挑毛病的作品，本身就是社区里少见的。</p>
+          <small>评价于 2026-11-26 · 有用 88</small>
+        </article>
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#9a4b32">苏</span><strong>苏小排</strong><span class="stars">★★★★★</span></div>
+          <p>作为在厨房干活的人，《炉边的三十分钟》看的不是菜，是手上的动作。没加罐头笑声，没有强塞故事，太舒服了。希望多出这种日常记录的短片。</p>
+          <small>评价于 2026-11-24 · 收藏 132</small>
+        </article>
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#3f5570">南</span><strong>南方有雨</strong><span class="stars">★★★★☆</span></div>
+          <p>官网的档案页做得好，点作者能看到全部作品和拍摄信息，不用翻了半天找不到人。《雨停之前》结尾有点意犹未尽，但整体气质很统一，期待长一点的版本。</p>
+          <small>评价于 2026-11-22 · 有用 65</small>
+        </article>
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#4c6b3d">阿</span><strong>阿岩的记录本</strong><span class="stars">★★★★★</span></div>
+          <p>照着顾南野那期教程去拍了两次晨雾，参数清单确实能直接抄。手把手讲失败案例这一点很少见，比只说“多拍”有用得多。</p>
+          <small>评价于 2026-11-20 · 收藏 301</small>
+        </article>
+        <article class="review" style="background:#eef0e6;border-color:#cbd4c6">
+          <div class="review-top"><span class="avatar" style="background:#6c4a72">一</span><strong>一页纸</strong><span class="stars">★★★☆☆</span></div>
+          <p>希望首映能加一个“只看十五分钟以内”的筛选，通勤路上看长片不太方便。内容我没什么意见，是使用体验上的小建议，官方要能看到就好了。</p>
+          <small>评价于 2026-11-18 · 有用 42</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 企业动态 + FAQ + 合作 -->
+  <section class="sec alt-bg-2" id="news" aria-labelledby="newsTitle" style="border-top:1px solid #35604f">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Updates &amp; Help</p>
+          <h2 id="newsTitle">企业动态与常见问题：官方发布都在这里</h2>
+          <p>品牌资讯、内容更新与投稿规则统一公示，减少信息差，也让合作方随时了解运营节奏。</p>
+        </div>
+        <span class="sec-num">06 / 动态</span>
+      </div>
+
+      <div class="two-col">
+        <div class="timeline">
+          <div class="tl-item">
+            <time>2026-11-29</time>
+            <div>
+              <h3>冬季片单正式发布，六部原创短片进入首映序列</h3>
+              <p>《雾岭来信》领衔，另有《站台六点零七分》《零度以下的信》等五部作品。全部提供 4K 高清版本与中文字幕，可在官网直接观看与下载收藏。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <time>2026-11-21</time>
+            <div>
+              <h3>创作者冬季征集开启，新增声音后期支持名额</h3>
+              <p>本次征集与《一封信的长度》专题联动，入选作品可获得品牌提供的混音与字幕校对资源，报名截止 12 月 20 日，结果于次月 5 日公示。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <time>2026-11-12</time>
+            <div>
+              <h3>社区拉片会第二十四期：陈叙白讲低光下的取舍</h3>
+              <p>线下场在品牌影像空间举行，线上同步开放回放。参与者可提前上传自己的片段，现场不做排名，只做逐镜讨论与修改建议。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <time>2026-10-30</time>
+            <div>
+              <h3>官网作品档案页改版，新增拍摄器材与调色版本标注</h3>
+              <p>改版后每位创作者的主页会长期保留作品信息，观众可查看分辨率、时长、器材与后期版本，便于学习与二次研究。</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <details open>
+            <summary>如何向秋霰电影投稿？</summary>
+            <p>在官网“投稿合作”入口提交作品链接与创作说明，需包含成片、剧本或大纲、素材授权声明。初审约 7 个工作日，通过后进入排期评审，未通过也会收到具体反馈。</p>
+          </details>
+          <details>
+            <summary>投稿作品有题材或时长限制吗？</summary>
+            <p>单部作品建议 3 至 40 分钟，题材不限，但需为原创或已获得完整授权。我们不接受搬运、二创未授权素材与含侵权音乐的成片，正版高清是品牌底线。</p>
+          </details>
+          <details>
+            <summary>创作者能保留作品的完整署名与版权吗？</summary>
+            <p>可以。秋霰电影采用非独家展映合作，创作者保留著作权，品牌仅获得官网展示与宣传使用的授权，期限与范围在合作协议中写清。</p>
+          </details>
+          <details>
+            <summary>官网观看需要付费吗？</summary>
+            <p>目前官网首映与档案内容均可免费观看，高清版本不设付费墙。后续如有特别放映或线下活动，会提前在公告条与企业动态中说明。</p>
+          </details>
+          <details>
+            <summary>品牌会提供拍摄支持吗？</summary>
+            <p>会根据专题提供有限支持，包括调色、混音、字幕校对与拍摄场地协调。设备与差旅原则上由创作者自理，特殊情况可单独沟通。</p>
+          </details>
+          <details>
+            <summary>社区评价会被删除吗？</summary>
+            <p>只处理人身攻击、侵权与广告内容。对作品的批评、低分与建议不会被删除，口碑榜的加权规则公开可见，不接受付费干预。</p>
+          </details>
+        </div>
+      </div>
+
+      <h3 style="margin-top:44px;font-size:16px;color:#e7dfc9;letter-spacing:.06em">合作品牌与伙伴</h3>
+      <div class="partner-row">
+        <div class="partner">山雾制作<small>联合制片</small></div>
+        <div class="partner">长灯声音工作室<small>声音后期</small></div>
+        <div class="partner">南野影像器材<small>设备支持</small></div>
+        <div class="partner">一间独立书店<small>线下放映</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 联系 / 投稿 / 分享 -->
+  <section class="sec" id="submit" aria-labelledby="submitTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="submitTitle">联系与投稿：让下一部作品出现在秋霰电影官网</h2>
+          <p>投稿、合作、放映邀约都走同一条通道，工作日 48 小时内回复。</p>
+        </div>
+        <span class="sec-num">07 / 投稿</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="ccard">
+          <h3>作品投稿</h3>
+          <p>提交成片链接、创作说明与授权声明。青年创作者可标注是否申请扶持计划，编辑会优先给出修改建议。</p>
+          <button class="act" type="button" data-modal="submitModal">打开投稿入口</button>
+        </div>
+        <div class="ccard">
+          <h3>品牌与放映合作</h3>
+          <p>线下放映、联合企划、影像课程合作均可洽谈。请附活动时间、场地与预期规模，我们会给出可执行方案。</p>
+          <button class="act" type="button" data-modal="shareModal">获取合作方式</button>
+        </div>
+        <div class="ccard">
+          <h3>社区反馈</h3>
+          <p>遇到播放异常、字幕错误或页面建议，可随时反馈。每条反馈都会进入工单，不因内容长短区别对待。</p>
+          <button class="act" type="button" data-modal="feedbackModal">提交反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- S8 页脚 -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>秋霰电影</strong>
+        <p>秋霰电影官方网站 · 专注原创短片与创作者社区的视频品牌。我们持续运营高清正版内容，让真实的影像被认真看见。</p>
+      </div>
+      <div class="foot-col">
+        <h4>内容</h4>
+        <a href="#focus">焦点推荐</a>
+        <a href="#topics">专题企划</a>
+        <a href="#board">榜单与口碑</a>
+        <a href="#authors">创作者矩阵</a>
+      </div>
+      <div class="foot-col">
+        <h4>关于</h4>
+        <a href="#parse">品牌解析</a>
+        <a href="#news">企业动态</a>
+        <a href="#submit">联系投稿</a>
+        <a href="#top">回到首页</a>
+      </div>
+      <div class="foot-col">
+        <h4>官方渠道</h4>
+        <span>投稿邮箱：film@qiuxian.example</span>
+        <span>合作洽谈：工作日上午 10:00 - 18:00</span>
+        <span>线下空间：城市影像空间 · 需预约</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 秋霰电影 版权所有 · 官方网站 · 持续运营中</span>
+      <span>备案号：示例备案 000000 号 · 本站内容为原创演示</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 弹窗：分享 -->
+<div class="modal-mask" id="shareModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="shareTitle">分享秋霰电影官网</h3>
+    <p>把本期首映分享给朋友，或复制页面链接。分享通道包括微信、微博、QQ 与邮件，均为建议入口。</p>
+    <div class="act-row">
+      <button class="act" type="button" data-copy data-url="https://qiuxianfilm.example/">复制链接</button>
+      <button class="act" type="button" data-toast="已生成微信分享提示">微信</button>
+      <button class="act" type="button" data-toast="已生成微博分享提示">微博</button>
+      <button class="act" type="button" data-toast="已生成 QQ 分享提示">QQ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗：作者档案 -->
+<div class="modal-mask" id="authorModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="authorTitle">作者档案</h3>
+    <p id="authorInfo">创作者档案信息。</p>
+    <div class="act-row">
+      <button class="act" type="button" data-close>知道了</button>
+      <button class="act" type="button" data-copy data-url="https://qiuxianfilm.example/creator">复制作者主页</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗：投稿 -->
+<div class="modal-mask" id="submitModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle2">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="submitTitle2">投稿入口</h3>
+    <p>请填写作品名称与一句话说明，编辑会在 48 小时内联系。正式提交需另附成片链接与授权声明。</p>
+    <label for="submitName" style="font-size:13px;color:#7a857e;display:block;margin-top:12px">作品名称</label>
+    <textarea id="submitName" placeholder="例如：《雾岭来信》· 24 分钟 · 纪录短片"></textarea>
+    <div class="act-row">
+      <button class="act" type="button" data-submit>提交投稿</button>
+      <button class="act" type="button" data-close>取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗：反馈 -->
+<div class="modal-mask" id="feedbackModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="fbTitle">提交反馈</h3>
+    <p>播放异常、字幕错误或页面建议都可以写在这里。反馈会进入社区工单，处理进度可在企业动态中查看。</p>
+    <textarea id="fbText" placeholder="请描述你遇到的问题或建议"></textarea>
+    <div class="act-row">
+      <button class="act" type="button" data-submit>发送反馈</button>
+      <button class="act" type="button" data-close>取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainnav = document.getElementById('mainnav');
+  if(navToggle && mainnav){
+    navToggle.addEventListener('click', function(){
+      var open = mainnav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '收起' : '菜单';
+    });
+    mainnav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 900){
+        mainnav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单';
+      }
+    });
+  }
+
+  /* 搜索前端反馈 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  if(searchForm){
+    searchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = (searchInput.value || '').trim();
+      if(!q){
+        searchHint.textContent = '请输入影片、创作者或专题关键词，例如“雾岭”“许长灯”“幕后”。';
+        searchHint.classList.add('on');
+        return;
+      }
+      var pool = [
+        '《雾岭来信》· 沈砚舟 · 官方首映',
+        '《早班渡轮》· 林知夏 · 城市探索',
+        '《炉边的三十分钟》· 周小满 · 日常记录',
+        '《胶片还剩十二格》· 陈叙白 · 创作幕后',
+        '《雨停之前》· 许长灯 · 治愈影像',
+        '《山径教学：如何拍好一段晨雾》· 顾南野 · 教程干货',
+        '专题《雾里的城》城市探索单元',
+        '专题《一封信的长度》情感故事单元'
+      ];
+      var hits = pool.filter(function(s){ return s.indexOf(q) > -1; });
+      if(hits.length){
+        searchHint.textContent = '找到 ' + hits.length + ' 条相关结果：' + hits.slice(0,3).join('；') + '。可在焦点推荐与专题企划中查看。';
+      }else{
+        searchHint.textContent = '暂未找到与“' + q + '”完全匹配的内容，已记录你的检索词，可尝试“雾岭”“投稿”“幕后”等关键词。';
+      }
+      searchHint.classList.add('on');
+    });
+  }
+
+  /* 点赞 +1 / 取消 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt((b ? b.textContent : '0').replace(/[^\d]/g, ''), 10) || 0;
+      var on = btn.classList.toggle('liked');
+      n = on ? n + 1 : Math.max(0, n - 1);
+      if(b) b.textContent = n;
+      btn.firstChild.nodeValue = on ? '♥ 已点赞 ' : '♡ 点赞 ';
+      showToast(on ? '已点赞，感谢支持原创影像' : '已取消点赞');
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '♥ 已收藏' : '♡ 收藏';
+      showToast(on ? '已加入收藏，可在个人档案中查看' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url') || 'https://qiuxianfilm.example/';
+      copyText(url).then(function(){
+        showToast('链接已复制：' + url);
+      }).catch(function(){
+        showToast('复制失败，请手动选择链接');
+      });
+    });
+  });
+
+  /* 弹窗 */
+  var maskEls = document.querySelectorAll('.modal-mask');
+  function closeAllModals(){
+    maskEls.forEach(function(m){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); });
+  }
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-modal');
+      var target = document.getElementById(id);
+      if(!target) return;
+      if(id === 'authorModal'){
+        var name = btn.getAttribute('data-name') || '创作者';
+        var info = btn.getAttribute('data-info') || '';
+        document.getElementById('authorTitle').textContent = name + ' · 作者档案';
+        document.getElementById('authorInfo').textContent = info;
+      }
+      closeAllModals();
+      target.classList.add('on');
+      target.setAttribute('aria-hidden','false');
+    });
+  });
+  maskEls.forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target === m) closeAllModals();
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', closeAllModals);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllModals();
+  });
+
+  /* 轻提示按钮 */
+  document.querySelectorAll('[data-toast]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      showToast(btn.getAttribute('data-toast') || '已提示');
+    });
+  });
+
+  /* 提交类按钮 */
+  document.querySelectorAll('[data-submit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var modal = btn.closest('.modal');
+      var field = modal ? modal.querySelector('textarea') : null;
+      if(field && !field.value.trim()){
+        showToast('请先填写内容再提交');
+        field.focus();
+        return;
+      }
+      if(field) field.value = '';
+      closeAllModals();
+      showToast('已提交，我们会尽快回复');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 560){ toTop.classList.add('on'); }
+    else{ toTop.classList.remove('on'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 数字滚动 */
+  var counted = false;
+  function runCount(){
+    if(counted) return;
+    counted = true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      if(isNaN(target)) return;
+      var isPct = el.textContent.indexOf('%') > -1;
+      var start = null, dur = 900;
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = isPct ? (val + '%') : val.toLocaleString('en-US');
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var statsWrap = document.querySelector('.stats');
+  if(statsWrap && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) runCount(); });
+    }, {threshold:.4});
+    io.observe(statsWrap);
+  }else{
+    runCount();
+  }
+})();
+</script>
+</body>
+  </html>
